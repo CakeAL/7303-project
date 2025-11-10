@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>成绩统计结果</title>
+</head>
+<body>
+    <h2>成绩统计结果</h2>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Total Score</th>
+            <th>Max Score Difference</th>
+        </tr>
+        {% for name, total, diff in results %}
+        <tr>
+            <td>{{ name }}</td>
+            <td>{{ total }}</td>
+            <td>{{ diff }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>

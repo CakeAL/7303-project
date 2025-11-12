@@ -1,0 +1,30 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: frontend_service
+    ports:
+      - "5000:5000"
+    depends_on:
+      - processing
+    networks:
+      - grade_net
+
+  processing:
+    build: ./processing
+    container_name: processing_service
+    ports:
+      - "5002:5000"
+    networks:
+      - grade_net
+
+  result:
+    build: ./result
+    container_name: result_service
+    ports:
+      - "5003:5000"
+    networks:
+      - grade_net
+
+networks:
+  grade_net:
+    driver: bridge
